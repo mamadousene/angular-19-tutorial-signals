@@ -1,15 +1,15 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { Highlight } from '../../shared/directives/highlight';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-cart',
-  imports: [CommonModule, Highlight],
+  standalone: true,
   /*
     Note: In Angular 21, standalone components are default,
     so no need to explicitly set `standalone: true`.
   */
+  imports: [CommonModule, RouterOutlet, RouterLink],
   templateUrl: './cart.html',
-  styleUrl: './cart.css',
 })
 export class Cart {}
