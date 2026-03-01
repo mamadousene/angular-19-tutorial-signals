@@ -1,0 +1,21 @@
+<div class="content">
+  <h1>Niveau {{ count() }}</h1>
+  <h1>Gestion du Fret</h1>
+  <p>Scrollez vers le bas pour voir la carte...</p>
+
+  <div style="height: 120vh; background: #f9f9f9; margin: 20px 0">
+    Contenu du dossier de transit...
+  </div>
+
+  @defer (on viewport; prefetch on idle) {
+    <app-shipment-map [coordinates]="'14.6937, -17.4441'" [(count)]="count" />
+  } @placeholder (minimum 500ms) {
+    <div class="placeholder">
+      <p>La carte s'affichera ici au survol ou au scroll.</p>
+    </div>
+  } @loading {
+    <div class="spinner">Chargement des modules cartographiques...</div>
+  } @error {
+    <p>Erreur lors du chargement de la carte.</p>
+  }
+</div>
